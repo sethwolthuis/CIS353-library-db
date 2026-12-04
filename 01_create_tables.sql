@@ -102,3 +102,16 @@ create table loan(
 create unique index idx_book_isbn on book(isbn);
 create unique index idx_genre_name on genre(name);
 create unique index idx_membership_type_name on membership_type(type_name);
+
+#Question 1 for the REQUIREMENT
+SELECT
+    b.Title, c.CopyID, c.Status, c.Condition
+FROM Book b
+JOIN Copy c
+    ON b.BID = c.BID
+LEFT JOIN Loan l
+    ON c.CopyID = l.CopyID
+    AND l.Return_date IS NULL
+WHERE b.Title = :title
+    AND c.Status = 'available'
+    AND l.LoanID IS NULL;
