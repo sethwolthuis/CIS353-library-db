@@ -1,0 +1,12 @@
+drop table loan;
+drop table member_phone;
+drop table book_genre;
+drop table book_author;
+drop table copy;
+drop table member;
+drop table membership_type;
+drop table employee;
+drop table book;
+drop table author;
+drop table genre;
+drop table publisher;

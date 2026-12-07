@@ -78,7 +78,7 @@ create table member_phone(
 
 create table employee(
     employeeid int,
-    name varchar2(80) not null,
+    name varchar2(40) not null,
     salary numeric(10,2) not null check(salary > 0),
     primary key(employeeid)
 );
