@@ -42,3 +42,12 @@ LEFT JOIN Loan l
 GROUP BY e.EID, e.Name;
 
 #Question 5
+SELECT b.BID, b.Title, a.First_name, a.Last_name
+FROM Genre g
+JOIN Book_Genre bg ON g.GID = bg.GID
+JOIN Book b ON bg.BID = b.BID
+JOIN Book_Author ba ON b.BID = ba.BID
+JOIN Author a ON ba.AuthorID = a.AuthorID
+WHERE g.Name = :genre_name;
+
+#Question 6
