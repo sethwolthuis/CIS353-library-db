@@ -22,3 +22,23 @@ JOIN Book b ON c.BID = b.BID
 WHERE l.Return_date IS NULL
   AND l.Due_date < CURRENT_DATE;
 ###Due_date < CURRENT_DATE checks that the return deadline has passed.
+
+#Question 3
+SELECT b.Title, c.CopyID, l.Loan_date, l.Due_date
+FROM Member m
+JOIN Loan l ON m.MID = l.MID
+JOIN Copy c ON l.CopyID = c.CopyID
+JOIN Book b ON c.BID = b.BID
+WHERE m.MID = :member_id
+  AND l.Return_date IS NULL;
+
+#Question 4
+SELECT e.EID, e.Name AS Employee_Name, COUNT(l.LoanID) AS Loans_This_Month
+FROM Employee e
+LEFT JOIN Loan l
+  ON e.EID = l.EID
+ AND l.Loan_date >= DATE_TRUNC('month', CURRENT_DATE)
+ AND l.Loan_date < DATE_TRUNC('month', CURRENT_DATE) + INTERVAL '1 month'
+GROUP BY e.EID, e.Name;
+
+#Question 5
