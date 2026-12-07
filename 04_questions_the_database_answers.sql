@@ -74,3 +74,31 @@ GROUP BY p.PID, p.Name
 ORDER BY Title_Count DESC;
 
 #Question 9
+SELECT b.BID, b.Title, COUNT(l.LoanID) AS Borrow_Count
+FROM Book b
+JOIN Copy c ON b.BID = c.BID
+JOIN Loan l ON c.CopyID = l.CopyID
+WHERE l.Loan_date BETWEEN :semester_start AND :semester_end
+GROUP BY b.BID, b.Title
+ORDER BY Borrow_Count DESC
+LIMIT 10;
+
+#Question 10
+SELECT m.MID, m.Name
+FROM Member m
+LEFT JOIN Loan l
+  ON m.MID = l.MID
+ AND l.Return_date IS NOT NULL
+ AND l.Return_date > l.Due_date
+GROUP BY m.MID, m.Name
+HAVING COUNT(l.LoanID) = 0;
+
+#Question 11
+SELECT l.LoanID, b.Title, c.CopyID, l.Loan_date, l.Due_date, l.Return_date, e.Name AS Processed_By
+FROM Member m
+JOIN Loan l ON m.MID = l.MID
+JOIN Copy c ON l.CopyID = c.CopyID
+JOIN Book b ON c.BID = b.BID
+JOIN Employee e ON l.EID = e.EID
+WHERE m.MID = :member_id
+ORDER BY l.Loan_date DESC;
