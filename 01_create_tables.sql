@@ -1,9 +1,13 @@
-create table genre(
+--Create tables for library database
+
+--Create genre table
+create table genre( 
     genreid int,
     name varchar(40) not null,
     primary key(genreid)
 );
 
+--Create publisher table
 create table publisher(
     pubid int,
     name varchar(80) not null,
@@ -11,6 +15,7 @@ create table publisher(
     primary key(pubid)
 );
 
+--Create author table
 create table author(
     authorid int,
     first_name varchar(40),
@@ -18,6 +23,7 @@ create table author(
     primary key(authorid)
 );
 
+--Create book table
 create table book(
     bookid int,
     isbn varchar(13),
@@ -28,6 +34,7 @@ create table book(
     foreign key(pubid) references publisher(pubid)
 );
 
+--Create book_author table
 create table book_author(
     bookid int,
     authorid int,
@@ -36,6 +43,7 @@ create table book_author(
     foreign key(authorid) references author(authorid)
 );
 
+--Create book_genre table
 create table book_genre(
     bookid int,
     genreid int,
@@ -44,6 +52,7 @@ create table book_genre(
     foreign key(genreid) references genre(genreid)
 );
 
+--Create copy table
 create table copy(
     copyid int,
     status varchar(20) not null check(status = 'available' or status = 'lost' or status = 'damaged' or status = 'in repair'),
@@ -53,6 +62,7 @@ create table copy(
     foreign key(bookid) references book(bookid)
 );
 
+--Create membership_type table
 create table membership_type(
     typeid int,
     type_name varchar(40) not null,
@@ -61,6 +71,7 @@ create table membership_type(
     primary key(typeid)
 );
 
+--Create member table
 create table member(
     memberid int,
     name varchar(40) not null,
@@ -69,6 +80,7 @@ create table member(
     foreign key(typeid) references membership_type(typeid)
 );
 
+--Create member_phone table
 create table member_phone(
     memberid int,
     phone_number varchar(20),
@@ -76,6 +88,7 @@ create table member_phone(
     foreign key(memberid) references member(memberid) on delete cascade
 );
 
+--Create employee table
 create table employee(
     employeeid int,
     name varchar(40) not null,
@@ -83,6 +96,7 @@ create table employee(
     primary key(employeeid)
 );
 
+--Create loan table
 create table loan(
     loanid int,
     loan_date date not null,
@@ -99,6 +113,7 @@ create table loan(
     foreign key(employeeid) references employee(employeeid)
 );
 
+--Create unique indexes for certain columns
 create unique index idx_book_isbn on book(isbn);
 create unique index idx_genre_name on genre(name);
 create unique index idx_membership_type_name on membership_type(type_name);

@@ -1,33 +1,32 @@
+--Checkout and return operations for library system
+BEGIN;
+do $$
 DECLARE
-    v_days NUMBER;
+  v_days INT;
+
+--member 7 checks out copy 2 (The Hobbit) and it was handled by employee 2.
+--due date will be calculated based on membership type
 BEGIN
-    SELECT mt.Loan_Days
+  SELECT mt.Loan_Days
       INTO v_days
       FROM Member m
       JOIN Membership_Type mt ON m.TypeID = mt.TypeID
-     WHERE m.MID = 55;
+    WHERE m.memberID = 7;
 
-    INSERT INTO Loan (LoanID, Loan_date, Due_date, Return_date, CopyID, MID, EID)
-    VALUES (9001, TRUNC(SYSDATE), TRUNC(SYSDATE) + v_days, NULL, 101, 55, 12);
-
-    UPDATE Copy
-       SET Status = 'Checked Out'
-     WHERE CopyID = 101;
-
-    COMMIT;
+  INSERT INTO Loan (loanID, loan_date, due_date, return_date, copyID, memberID, employeeID)
+  VALUES (5007, current_date, current_date + v_days, NULL, 2, 7, 2);
 END;
-/
+$$;
+COMMIT;
 
-BEGIN
-    UPDATE Loan
-       SET Return_date = TRUNC(SYSDATE)
-     WHERE CopyID = 101
-       AND Return_date IS NULL;
+-- A return where copy 1 comes back damages. Both changes happen together
+BEGIN;
+UPDATE Loan
+    SET Return_date = current_date
+  WHERE copyID = 1
+    AND Return_date IS NULL;
 
-    UPDATE Copy
-       SET Status = 'Available'
-     WHERE CopyID = 101;
-
-    COMMIT;
-END;
-/
+UPDATE Copy
+    SET Status = 'damaged', condition = 'poor'
+  WHERE CopyID = 1;
+COMMIT;
