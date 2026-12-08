@@ -1,3 +1,5 @@
+begin;
+
 insert into membership_type values(1, 'Basic', 3, 14);
 insert into membership_type values(2, 'Premium', 8, 28);
 
@@ -219,15 +221,14 @@ insert into copy values(59, 'available', 'fair', 20);
 insert into copy values(60, 'available', 'good', 20);
 
 insert into loan
-select level,
-       to_date('01-Jan-2025', 'DD-Mon-YYYY') + mod(level, 365),
-       to_date('01-Jan-2025', 'DD-Mon-YYYY') + mod(level, 365) + 14,
-       to_date('01-Jan-2025', 'DD-Mon-YYYY') + mod(level, 365) + 7,
-       mod(level, 60) + 1,
-       mod(level, 20) + 1,
-       mod(level, 5) + 1
-from dual
-connect by level <= 5000;
+select g,
+       to_date('01-Jan-2025', 'DD-Mon-YYYY') + mod(g, 365),
+       to_date('01-Jan-2025', 'DD-Mon-YYYY') + mod(g, 365) + 14,
+       to_date('01-Jan-2025', 'DD-Mon-YYYY') + mod(g, 365) + 7,
+       mod(g, 60) + 1,
+       mod(g, 20) + 1,
+       mod(g, 5) + 1
+from generate_series(1, 5000) as g;
 
 insert into loan values(5001, '20-Nov-2026', '04-Dec-2026', null, 1, 5, 1);
 insert into loan values(5002, '25-Nov-2026', '09-Dec-2026', null, 4, 5, 2);

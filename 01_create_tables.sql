@@ -1,27 +1,27 @@
 create table genre(
     genreid int,
-    name varchar2(40) not null,
+    name varchar(40) not null,
     primary key(genreid)
 );
 
 create table publisher(
     pubid int,
-    name varchar2(80) not null,
-    city varchar2(60),
+    name varchar(80) not null,
+    city varchar(60),
     primary key(pubid)
 );
 
 create table author(
     authorid int,
-    first_name varchar2(40),
-    last_name varchar2(40) not null,
+    first_name varchar(40),
+    last_name varchar(40) not null,
     primary key(authorid)
 );
 
 create table book(
     bookid int,
-    isbn varchar2(13),
-    title varchar2(80) not null,
+    isbn varchar(13),
+    title varchar(80) not null,
     date_published date,
     pubid int not null,
     primary key(bookid),
@@ -46,8 +46,8 @@ create table book_genre(
 
 create table copy(
     copyid int,
-    status varchar2(20) not null check(status = 'available' or status = 'lost' or status = 'damaged' or status = 'in repair'),
-    condition varchar2(20) not null check(condition = 'new' or condition = 'good' or condition = 'fair' or condition = 'poor'),
+    status varchar(20) not null check(status = 'available' or status = 'lost' or status = 'damaged' or status = 'in repair'),
+    condition varchar(20) not null check(condition = 'new' or condition = 'good' or condition = 'fair' or condition = 'poor'),
     bookid int not null,
     primary key(copyid),
     foreign key(bookid) references book(bookid)
@@ -55,7 +55,7 @@ create table copy(
 
 create table membership_type(
     typeid int,
-    type_name varchar2(40) not null,
+    type_name varchar(40) not null,
     max_loans int not null check(max_loans > 0),
     loan_days int not null check(loan_days > 0),
     primary key(typeid)
@@ -63,7 +63,7 @@ create table membership_type(
 
 create table member(
     memberid int,
-    name varchar2(40) not null,
+    name varchar(40) not null,
     typeid int not null,
     primary key(memberid),
     foreign key(typeid) references membership_type(typeid)
@@ -71,14 +71,14 @@ create table member(
 
 create table member_phone(
     memberid int,
-    phone_number varchar2(20),
+    phone_number varchar(20),
     primary key(memberid, phone_number),
     foreign key(memberid) references member(memberid) on delete cascade
 );
 
 create table employee(
     employeeid int,
-    name varchar2(40) not null,
+    name varchar(40) not null,
     salary numeric(10,2) not null check(salary > 0),
     primary key(employeeid)
 );
