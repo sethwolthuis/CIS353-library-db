@@ -1,10 +1,10 @@
 begin;
 
---insert sample membership type data
+--Insert sample membership type data
 insert into membership_type values(1, 'Basic', 3, 14);
 insert into membership_type values(2, 'Premium', 8, 28);
 
---insert sample genre data
+--Insert sample genre data
 insert into genre values(1, 'Fantasy');
 insert into genre values(2, 'Science Fiction');
 insert into genre values(3, 'Mystery');
@@ -14,7 +14,7 @@ insert into genre values(6, 'Horror');
 insert into genre values(7, 'Young Adult');
 insert into genre values(8, 'Classic');
 
---insert sample publisher data
+--Insert sample publisher data
 insert into publisher values(1, 'Houghton Mifflin', 'Boston');
 insert into publisher values(2, 'Penguin Random House', 'New York');
 insert into publisher values(3, 'HarperCollins', 'New York');
@@ -24,7 +24,7 @@ insert into publisher values(6, 'Tor Books', 'New York');
 insert into publisher values(7, 'Macmillan', 'London');
 insert into publisher values(8, 'Hachette', 'Paris');
 
---insert sample author data
+--Insert sample author data
 insert into author values(1, 'J.R.R.', 'Tolkien');
 insert into author values(2, 'J.K.', 'Rowling');
 insert into author values(3, 'George', 'Orwell');
@@ -41,7 +41,7 @@ insert into author values(13, 'Isaac', 'Asimov');
 insert into author values(14, 'Mary', 'Shelley');
 insert into author values(15, 'Arthur', 'Conan Doyle');
 
---insert sample book data
+--Insert sample book data
 insert into book values(1, '9780000000001', 'The Hobbit', '21-Sep-1937', 1);
 insert into book values(2, '9780000000002', 'The Fellowship of the Ring', '29-Jul-1954', 1);
 insert into book values(3, '9780000000003', 'Harry Potter and the Sorcerer''s Stone', '01-Sep-1998', 4);
@@ -63,7 +63,7 @@ insert into book values(18, null, 'Frankenstein', '01-Jan-1818', 2);
 insert into book values(19, '9780000000019', 'Foundation', '01-May-1951', 6);
 insert into book values(20, '9780000000020', 'The Hound of the Baskervilles', '25-Mar-1902', 7);
 
---insert sample book_author data
+--Insert sample book_author data
 insert into book_author values(1, 1);
 insert into book_author values(2, 1);
 insert into book_author values(3, 2);
@@ -86,7 +86,7 @@ insert into book_author values(18, 14);
 insert into book_author values(19, 13);
 insert into book_author values(20, 15);
 
---insert sample book_genre data
+--Insert sample book_genre data
 insert into book_genre values(1, 1);
 insert into book_genre values(1, 8);
 insert into book_genre values(2, 1);
@@ -116,14 +116,14 @@ insert into book_genre values(18, 8);
 insert into book_genre values(19, 2);
 insert into book_genre values(20, 3);
 
---insert sample employee data
+--Insert sample employee data
 insert into employee values(1, 'Maria Lopez', 52000.00);
 insert into employee values(2, 'James Carter', 41000.00);
 insert into employee values(3, 'Aisha Khan', 38500.00);
 insert into employee values(4, 'Tom Becker', 45250.50);
 insert into employee values(5, 'Lily Nguyen', 36000.00);
 
---insert sample member data
+--Insert sample member data
 insert into member values(1, 'Emma Johnson', 1);
 insert into member values(2, 'Liam Smith', 1);
 insert into member values(3, 'Olivia Brown', 2);
@@ -145,7 +145,7 @@ insert into member values(18, 'Benjamin Clark', 2);
 insert into member values(19, 'Evelyn Lewis', 1);
 insert into member values(20, 'Henry Walker', 1);
 
---insert sample member phone data
+--Insert sample member phone data
 insert into member_phone values(1, '616-555-0101');
 insert into member_phone values(2, '616-555-0102');
 insert into member_phone values(3, '616-555-0103');
@@ -169,7 +169,7 @@ insert into member_phone values(19, '616-555-0119');
 insert into member_phone values(20, '616-555-0120');
 insert into member_phone values(20, '616-555-0220');
 
---insert sample book copy data
+--Insert sample book copy data
 insert into copy values(1, 'available', 'good', 1);
 insert into copy values(2, 'available', 'new', 1);
 insert into copy values(3, 'available', 'fair', 1);
@@ -231,7 +231,7 @@ insert into copy values(58, 'available', 'good', 20);
 insert into copy values(59, 'available', 'fair', 20);
 insert into copy values(60, 'available', 'good', 20);
 
---insert sample loan data
+--Insert sample loan data
 insert into loan
 select g,
        to_date('01-Jan-2025', 'DD-Mon-YYYY') + mod(g, 365),
@@ -242,7 +242,7 @@ select g,
        mod(g / 20, 5) + 1
 from generate_series(1, 5000) as g;
 
---loans with no return date
+--Loans with no return date
 insert into loan values(5001, '20-Nov-2026', '04-Dec-2026', null, 1, 5, 1);
 insert into loan values(5002, '25-Nov-2026', '09-Dec-2026', null, 4, 5, 2);
 insert into loan values(5003, '15-Nov-2026', '13-Dec-2026', null, 7, 3, 3);

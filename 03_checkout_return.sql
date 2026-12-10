@@ -1,6 +1,6 @@
 --Checkout and return operations for library system
 
---stored procedure to checkout a book
+--Stored procedure to checkout a book
 create or replace procedure checkout_book(
   p_loanid int,
   p_copyid int,
@@ -11,7 +11,7 @@ language plpgsql as $$
 declare
   v_days int;
 begin
-  -- look up how many days this member's memberships type allows for loans
+  --Look up how many days this member's memberships type allows for loans
   select mt.Loan_days into v_days
   from member m
   join membership_type mt on m.typeid = mt.typeid
@@ -26,10 +26,10 @@ begin
 end;
 $$;
 
---member 7 checks out copy 2 and it was processed by employee 2
+--Member 7 checks out copy 2 and it was processed by employee 2
 call checkout_book(5007, 2, 7, 2, null);
 
--- A return where copy 1 comes back damaged.
+--A return where copy 1 comes back damaged.
 BEGIN;
 UPDATE Loan
     SET Return_date = current_date
