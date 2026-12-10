@@ -63,7 +63,7 @@ insert into book values(18, null, 'Frankenstein', '01-Jan-1818', 2);
 insert into book values(19, '9780000000019', 'Foundation', '01-May-1951', 6);
 insert into book values(20, '9780000000020', 'The Hound of the Baskervilles', '25-Mar-1902', 7);
 
---insert sample author data
+--insert sample book_author data
 insert into book_author values(1, 1);
 insert into book_author values(2, 1);
 insert into book_author values(3, 2);
@@ -86,7 +86,7 @@ insert into book_author values(18, 14);
 insert into book_author values(19, 13);
 insert into book_author values(20, 15);
 
---insert sample genre data
+--insert sample book_genre data
 insert into book_genre values(1, 1);
 insert into book_genre values(1, 8);
 insert into book_genre values(2, 1);
@@ -239,7 +239,7 @@ select g,
        to_date('01-Jan-2025', 'DD-Mon-YYYY') + mod(g, 365) + 7,
        mod(g, 60) + 1,
        mod(g, 20) + 1,
-       mod(g, 5) + 1
+       mod(g / 20, 5) + 1
 from generate_series(1, 5000) as g;
 
 --loans with no return date
